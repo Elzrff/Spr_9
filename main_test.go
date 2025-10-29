@@ -1,6 +1,9 @@
 package main
 
-import "testing"
+import (
+	"github.com/stretchr/testify/assert"
+	"testing"
+)
 
 func TestGenerateRandomElements(t *testing.T) {
 	tests := []struct {
@@ -17,18 +20,11 @@ func TestGenerateRandomElements(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			result := generateRandomElements(tt.size)
 
-			if len(result) != tt.size {
-				t.Errorf("generateRandomElements(%d) returned slice of length %d, expected %d", tt.size, len(result), tt.size)
-			}
+			assert.Equal(t, tt.size, len(result), "Slice length should match requested size")
 
-			for i, num := range result {
-				if num < 0 {
-					t.Errorf("generateRandomElements(%d) returned negative number at index %d: %d", tt.size, i, num)
-				}
-
-				if num >= tt.size {
-					t.Errorf("generateRandomElements(%d) returned number >= size at index %d: %d", tt.size, i, num)
-				}
+			for _, num := range result {
+				assert.GreaterOrEqual(t, num, 0, "Number should be non-negative")
+				assert.Less(t, num, tt.size, "Number should be less than size")
 			}
 		})
 	}
@@ -51,9 +47,7 @@ func TestMaximum(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			result := maximum(tt.data)
-			if result != tt.expected {
-				t.Errorf("maximum(%v) = %d, expected %d", tt.data, result, tt.expected)
-			}
+			assert.Equal(t, tt.expected, result, "Maximum value should match expected")
 		})
 	}
 }
@@ -77,9 +71,7 @@ func TestMaxChunks(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			result := maxChunks(tt.data)
-			if result != tt.expected {
-				t.Errorf("maxChanks(%v) = %d, expected %d", tt.data, result, tt.expected)
-			}
+			assert.Equal(t, tt.expected, result, "MaxChunks value should match expected")
 		})
 	}
 }
